@@ -13,8 +13,8 @@
       <div class="max-w-md">
         <p>BSIT student from the Philippines, figuring out web development one project at a time.</p>
         <div class="mt-4 flex gap-3">
-          <NuxtLink to="/about" class="btn btn-primary">About Me</NuxtLink>
-          <NuxtLink to="/certifications" class="btn btn-outline btn-primary">View Certs</NuxtLink>
+          <a href="/#about" class="btn btn-primary">About Me</a>
+          <a href="/#certifications" class="btn btn-outline btn-primary">View Certs</a>
         </div>
       </div>
     </div>

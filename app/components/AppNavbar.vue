@@ -1,27 +1,25 @@
 <script setup>
 const isNight = useState('isNight', () => false)
-const links = [
-  { to: '/', label: 'Home', icon: 'lucide:house' },
-  { to: '/about', label: 'About', icon: 'lucide:user' },
-  { to: '/tech-stack', label: 'Tech Stack', icon: 'lucide:layers' },
-  { to: '/certifications', label: 'Certifications', icon: 'lucide:award' },
-  { to: '/contact', label: 'Contact', icon: 'lucide:mail' },
-  { to: '/projects', label: 'Projects', icon: 'lucide:folder' },
-]
+const active = useActiveSection()
 </script>
 
 <template>
-  <nav class="bg-base-100/80 backdrop-blur">
+  <nav class="sticky top-0 z-20 bg-base-100/80 backdrop-blur">
     <div class="navbar mx-auto max-w-6xl flex-wrap px-5">
       <div class="flex-1">
-        <NuxtLink to="/" class="text-xl font-black text-primary">JK.</NuxtLink>
+        <a href="/#home" class="text-xl font-black text-primary">JK.</a>
       </div>
       <ul class="menu menu-horizontal font-bold">
-        <li v-for="l in links" :key="l.to">
-          <NuxtLink :to="l.to" :aria-label="l.label" active-class="text-primary">
-            <Icon :name="l.icon" />
-            <span class="hidden sm:inline">{{ l.label }}</span>
-          </NuxtLink>
+        <li v-for="s in sections" :key="s.id">
+          <a
+            :href="`/#${s.id}`"
+            :aria-label="s.label"
+            :aria-current="active === s.id ? 'true' : undefined"
+            :class="{ 'text-primary': active === s.id }"
+          >
+            <Icon :name="s.icon" />
+            <span class="hidden sm:inline">{{ s.label }}</span>
+          </a>
         </li>
         <li>
           <button aria-label="Toggle day and night" @click="isNight = !isNight">
