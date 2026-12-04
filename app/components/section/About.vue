@@ -37,6 +37,6 @@ const drives = [
     <div class="grid gap-4 grid-cols-1">
       <ContentCard v-for="d in drives" :key="d.title" v-bind="d" />
     </div>
-    <a href="/#contact" class="btn btn-primary mt-8">Get In Touch</a>
-  </SectionShell>
+    <a href="/#contact" class="btn btn-primary mt-8" @click.prevent="scrollToSection('contact')">Get In Touch</a>
+    </SectionShell>
 </template>

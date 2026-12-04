@@ -13,8 +13,8 @@
       <div class="max-w-md">
         <p>BSIT student from the Philippines, figuring out web development one project at a time.</p>
         <div class="mt-4 flex gap-3">
-          <a href="/#about" class="btn btn-primary">About Me</a>
-          <a href="/#certifications" class="btn btn-outline btn-primary">View Certs</a>
+          <a href="/#about" class="btn btn-primary" @click.prevent="scrollToSection('about')">About Me</a>
+          <a href="/#certifications" class="btn btn-outline btn-primary" @click.prevent="scrollToSection('certifications')">View Certs</a>
         </div>
       </div>
     </div>
