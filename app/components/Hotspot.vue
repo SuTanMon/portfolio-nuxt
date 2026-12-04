@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onUnmounted } from 'vue'
 
-// p = position, s = size, to = page to open
+// p = position, s = size, to = id of the section to scroll to
 const props = defineProps({
   p: { type: Array, required: true },
   s: { type: Array, required: true },
@@ -18,7 +18,7 @@ const onLeave = () => {
   hovered.value = false
   document.body.style.cursor = ''
 }
-const onClick = () => navigateTo(props.to)
+const onClick = () => scrollToSection(props.to)
 
 onUnmounted(() => {
   document.body.style.cursor = ''

@@ -1,7 +1,7 @@
 <script setup>
 const reduceMotion = useState('reduceMotion', () => false)
-const SHADOWS = true // set to false if a weak phone lags
-const route = useRoute()
+const SHADOWS = true // set false if weak phone lags
+const active = useActiveSection() // set by the scroll spy
 
 // shared with the navbar button
 const isNight = useState('isNight', () => false)
@@ -36,7 +36,7 @@ const sky = computed(() => (isNight.value ? '#12060a' : '#f6eeeb'))
       <!-- red glow from the monitor, night only -->
       <TresPointLight v-if="isNight" :position="[0, 2.6, -2.2]" color="#ff2a3d" :intensity="10" :distance="8" />
 
-      <StudioRig :path="route.path" />
+      <StudioRig :section="active" />
       <StudioRoom />
       <Hotspots />
 
