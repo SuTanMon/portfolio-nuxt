@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const credly = 'https://www.credly.com/users/john-kirby-soliven.5e1c79d2/badges/credly'
+const credly = 'https://www.credly.com/users/john-kirby-soliven.5e1c79d2/badges'
 const certs = [
   {
     name: 'MOS: Word Associate', issuer: 'Microsoft', year: 2025,
@@ -32,7 +32,7 @@ const certs = [
     url: 'https://www.credly.com/badges/08793ecd-8b22-43df-b673-9a8fd8320531/public_url',
   },
 ]
-// count certifications per year from the list above
+
 const byYear = computed(() => {
   const counts: Record<number, number> = {}
   certs.forEach((c) => {
@@ -48,7 +48,7 @@ const byYear = computed(() => {
     <div class="alert alert-outline mt-6">
       <Icon name="lucide:badge-check" class="text-xl text-primary" />
       <span>All my certifications are publicly verifiable on Credly.</span>
-      <a :href="credly" class="btn btn-sm btn-primary">View All on Credly</a>
+      <a :href="credly" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">View All on Credly</a>
     </div>
     <div class="mt-6 grid gap-4 sm:grid-cols-3">
       <div v-for="c in certs" :key="c.name" class="card card-border bg-base-200 transition hover:-translate-y-1 hover:border-primary">
@@ -56,7 +56,7 @@ const byYear = computed(() => {
         <div class="card-body pt-0">
           <h3 class="card-title">{{ c.name }}</h3>
           <p>{{ c.issuer }} · Issued {{ c.year }}</p>
-          <a :href="c.url" class="btn btn-sm btn-outline btn-primary">Verify Badge</a>
+          <a :href="c.url" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline btn-primary">Verify Badge</a>
         </div>
       </div>
     </div>
