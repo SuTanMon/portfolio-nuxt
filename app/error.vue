@@ -14,7 +14,7 @@ const goHome = () => clearError({ redirect: '/' })
 
 <template>
   <NuxtLayout>
-    <section>
+    <section class="pointer-events-auto ml-auto max-w-md bg-base-100/90 p-5 pb-8">
       <p class="text-sm uppercase tracking-widest text-secondary">— Error</p>
       <h1 class="text-8xl font-black text-primary">{{ error.statusCode }}</h1>
       <p class="mt-2 text-2xl font-bold">
