@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import emailjs from '@emailjs/browser'
 
-
 const SERVICE_ID = 'service_slc7tl8'
 const TEMPLATE_ID = 'John Kirby'
 const PUBLIC_KEY = 'dm6kkHaZX8jp6t8gy'
@@ -39,11 +38,12 @@ const onSubmit = async () => {
       Whether it's an internship, a project, a collab, or you just want to connect, feel free to reach out.
     </p>
     <div class="mt-4 flex flex-wrap gap-3">
-        <a href="https://github.com/SuTanMon" class="btn btn-secondary">
-      <Icon name="lucide:code" /> GitHub </a>
-        <a href="https://www.credly.com/users/john-kirby-soliven.5e1c79d2/badges/credly" class="btn btn-outline btn-secondary">
-      <Icon name="lucide:badge-check" /> Credly
-</a>
+      <a href="https://github.com/SuTanMon" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+        <Icon name="lucide:code" /> GitHub
+      </a>
+      <a href="https://www.credly.com/users/john-kirby-soliven.5e1c79d2/badges" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-secondary">
+        <Icon name="lucide:badge-check" /> Credly
+      </a>
     </div>
     <p class="mt-3 flex items-center gap-2 text-sm">
       <Icon name="lucide:mail" /> Usually replies within 24–48 hours.
@@ -67,14 +67,14 @@ const onSubmit = async () => {
         <textarea v-model="form.message" class="textarea h-32 w-full" required />
       </fieldset>
       <button type="submit" class="btn btn-primary" :disabled="status === 'sending'">
-  <Icon name="lucide:send" /> {{ status === 'sending' ? 'Sending...' : 'Send Message' }}
-</button>
-<div v-if="status === 'sent'" class="alert alert-success">
-  <span>Message sent. Thanks!</span>
-</div>
-<div v-if="status === 'error'" class="alert alert-error">
-  <span>Something went wrong. Please try again.</span>
-</div>
+        <Icon name="lucide:send" /> {{ status === 'sending' ? 'Sending...' : 'Send Message' }}
+      </button>
+      <div v-if="status === 'sent'" class="alert alert-success">
+        <span>Message sent. Thanks!</span>
+      </div>
+      <div v-if="status === 'error'" class="alert alert-error">
+        <span>Something went wrong. Please try again.</span>
+      </div>
     </form>
   </SectionShell>
 </template>
